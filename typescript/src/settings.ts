@@ -18,9 +18,9 @@ import { z } from 'zod';
 const settingsSchema = z.object({
   postgresHost: z.string().default('localhost'),
   postgresPort: z.number().min(1).max(65535).default(5432),
-  postgresUser: z.string().min(1, 'POSTGRES_USER is required'),
-  postgresPassword: z.string().min(1, 'POSTGRES_PASSWORD is required'),
-  postgresDb: z.string().min(1, 'POSTGRES_DB is required'),
+  postgresUser: z.string().default('postgres'),
+  postgresPassword: z.string().default('postgres'),
+  postgresDb: z.string().default('postgres'),
   postgresSslmode: z.enum(['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full']).default('prefer'),
   allowWriteOperations: z.boolean().default(false),
   queryTimeout: z.number().min(1).max(300).default(30),
@@ -43,9 +43,9 @@ export function getSettings(): Settings {
   const rawSettings = {
     postgresHost: process.env.POSTGRES_HOST || 'localhost',
     postgresPort: parseInt(process.env.POSTGRES_PORT || '5432', 10),
-    postgresUser: process.env.POSTGRES_USER || '',
-    postgresPassword: process.env.POSTGRES_PASSWORD || '',
-    postgresDb: process.env.POSTGRES_DB || '',
+    postgresUser: process.env.POSTGRES_USER || 'postgres',
+    postgresPassword: process.env.POSTGRES_PASSWORD || 'postgres',
+    postgresDb: process.env.POSTGRES_DB || 'postgres',
     postgresSslmode: (process.env.POSTGRES_SSLMODE || 'prefer') as Settings['postgresSslmode'],
     allowWriteOperations: process.env.ALLOW_WRITE_OPERATIONS === 'true',
     queryTimeout: parseInt(process.env.QUERY_TIMEOUT || '30', 10),
@@ -102,4 +102,3 @@ export function getConnectionConfig(): {
 
   return config;
 }
-
